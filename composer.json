@@ -3,7 +3,9 @@
 	"type": "typo3-cms-extension",
 	"description": "TYPO3 Map Magic - Flexible TYPO3 map framework.",
 	"homepage": "https://wappler.systems",
-	"license": ["GPL-2.0-or-later"],
+	"license": [
+		"GPL-2.0-or-later"
+	],
 	"authors": [
 		{
 			"name": "WapplerSystems",
@@ -14,22 +16,40 @@
 			"name": "TYPO3 Core Team",
 			"email": "typo3cms@typo3.org",
 			"role": "Developer"
-		}],
+		}
+	],
 	"support": {
+		"issues": "https://github.com/WapplerSystems/t3-mapmagic/issues",
+		"source": "https://github.com/WapplerSystems/t3-mapmagic"
 	},
 	"config": {
-		"sort-packages": true
+		"sort-packages": true,
+		"vendor-dir": ".Build/vendor",
+		"bin-dir": ".Build/bin",
+		"allow-plugins": {
+			"phpstan/extension-installer": true,
+			"typo3/class-alias-loader": true,
+			"typo3/cms-composer-installers": true
+		}
 	},
 	"require": {
 		"psr/http-message": "^1.1 || ^2.0",
 		"symfony/expression-language": "^7.2 || ^8.0",
+		"typo3/cms-backend": "^14.3",
 		"typo3/cms-core": "^14.3",
+		"typo3/cms-extbase": "^14.3",
+		"typo3/cms-filelist": "^14.3",
 		"typo3/cms-frontend": "^14.3"
 	},
+	"require-dev": {
+		"typo3/cms-lowlevel": "^14.3",
+		"wapplersystems/address": "^14.0",
+		"wapplersystems/typo3-security": "dev-main"
+	},
 	"suggest": {
-		"typo3/cms-filelist": "Listing of files in the directory",
 		"typo3/cms-impexp": "Import and Export of records from TYPO3 in a custom serialized format (.T3D) for data exchange with other TYPO3 systems.",
-		"typo3/cms-lowlevel": "To display the YAML configuration in the configuration module"
+		"typo3/cms-lowlevel": "To display the YAML configuration in the configuration module",
+		"wapplersystems/address": "Maps of address records (type: addresses)"
 	},
 	"conflict": {
 		"typo3/cms": "*"
@@ -46,5 +66,15 @@
 		"psr-4": {
 			"WapplerSystems\\MapMagic\\": "Classes/"
 		}
+	},
+	"repositories": [
+		{
+			"name": "typo3-security",
+			"type": "vcs",
+			"url": "https://github.com/WapplerSystems/typo3-security"
+		}
+	],
+	"scripts": {
+		"security": "typo3-security"
 	}
 }
