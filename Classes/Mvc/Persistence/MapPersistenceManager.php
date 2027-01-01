@@ -851,7 +851,6 @@ class MapPersistenceManager implements MapPersistenceManagerInterface
     protected function isFileWithinAccessibleExtensionFolders(string $fileName): bool
     {
         $pathInfo = PathUtility::pathinfo($fileName, PATHINFO_DIRNAME);
-        $pathInfo = is_string($pathInfo) ? $pathInfo : '';
         $dirName = rtrim($pathInfo, '/') . '/';
         return array_key_exists($dirName, $this->getAccessibleExtensionFolders());
     }
@@ -859,7 +858,6 @@ class MapPersistenceManager implements MapPersistenceManagerInterface
     protected function isFileWithinAccessibleMapStorageFolders(string $fileName): bool
     {
         $pathInfo = PathUtility::pathinfo($fileName, PATHINFO_DIRNAME);
-        $pathInfo = is_string($pathInfo) ? $pathInfo : '';
         $dirName = rtrim($pathInfo, '/') . '/';
 
         foreach (array_keys($this->getAccessibleMapStorageFolders()) as $allowedPath) {

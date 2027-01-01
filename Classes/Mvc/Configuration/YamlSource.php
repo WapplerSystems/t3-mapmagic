@@ -67,9 +67,7 @@ class YamlSource
                 }
             }
 
-            if (is_array($loadedConfiguration)) {
-                $configuration = array_replace_recursive($configuration, $loadedConfiguration);
-            }
+            $configuration = array_replace_recursive($configuration, $loadedConfiguration);
         }
 
         $configuration = ArrayUtility::convertBooleanStringsToBooleanRecursive($configuration);
@@ -151,19 +149,11 @@ class YamlSource
      * Load YAML configuration from a FAL file
      *
      * @throws ParseErrorException
-     * @throws NoSuchFileException
      */
     protected function loadFromFile(File $file): array
     {
         $fileIdentifier = $file->getIdentifier();
         $rawYamlContent = $file->getContents();
-
-        if ($rawYamlContent === false) {
-            throw new NoSuchFileException(
-                sprintf('The file "%s" does not exist', $fileIdentifier),
-                1498802253
-            );
-        }
 
         try {
             $loadedConfiguration = Yaml::parse($rawYamlContent);
