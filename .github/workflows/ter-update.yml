@@ -32,5 +32,5 @@ jobs:
             --composer=wapplersystems/mapmagic \
             --repository=https://github.com/WapplerSystems/t3-mapmagic \
             --issues=https://github.com/WapplerSystems/t3-mapmagic/issues \
-            --manual=https://docs.typo3.org/p/wapplersystems/mapmagic/main/en-us/ \
+            --manual=https://docs.typo3.org/p/wapplersystems/mapmagic/stable/en-us/ \
             --tags=map,maps,leaflet,openstreetmap,gpx,floor-plan
