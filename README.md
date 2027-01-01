@@ -5,6 +5,10 @@ Höhenprofil und Lagepläne auf eigenem Bild. Karten werden im Backend-Modul
 **Inhalt → Karten** angelegt und mit dem Inhaltselement „Karte“ auf Seiten
 eingebunden.
 
+## Demo
+
+Live-Demo im TYPO3-v14-Playground: <https://v14.typo3-playground.wappler.systems/map-magic>
+
 ## Einrichtung
 
 1. `composer require wapplersystems/mapmagic`
