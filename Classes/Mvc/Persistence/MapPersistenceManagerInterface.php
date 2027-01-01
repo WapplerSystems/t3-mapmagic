@@ -74,4 +74,14 @@ interface MapPersistenceManagerInterface
      * Check if an identifier is already used by a formDefinition.
      */
     public function checkForDuplicateIdentifier(string $identifier): bool;
+
+    /**
+     * Returns the identifier, with a suffix if a map definition already uses it.
+     */
+    public function getUniqueIdentifier(string $identifier): string;
+
+    /**
+     * Check if the file name has the extension of map definition files.
+     */
+    public function hasValidFileExtension(string $fileName): bool;
 }

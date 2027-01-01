@@ -27,17 +27,13 @@ class ProcessFileListActionsEventListener
         if (!$event->isFile()) {
             return;
         }
-        $fullIdentifier = $event->getResource()->getCombinedIdentifier();
-        if (!str_ends_with($fullIdentifier, MapPersistenceManager::MAP_DEFINITION_FILE_EXTENSION)) {
+        if (!str_ends_with($event->getResource()->getIdentifier(), MapPersistenceManager::MAP_DEFINITION_FILE_EXTENSION)) {
             return;
         }
 
-        $actionItems = $event->getActionItems();
-        foreach (self::DISABLED_ACTIONS as $disableIconName) {
-            if (!empty($actionItems[$disableIconName])) {
-                unset($actionItems[$disableIconName]);
-            }
+        // Map definitions are edited in the map module only
+        foreach (self::DISABLED_ACTIONS as $actionName) {
+            $event->removeAction($actionName);
         }
-        $event->setActionItems($actionItems);
     }
 }

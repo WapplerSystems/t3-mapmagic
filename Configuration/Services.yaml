@@ -6,6 +6,8 @@ services:
 
   WapplerSystems\MapMagic\:
     resource: '../Classes/*'
+    # Needs EXT:lowlevel; Services.php registers it only when that extension is installed
+    exclude: '../Classes/ConfigurationModuleProvider/*'
 
   WapplerSystems\MapMagic\Mvc\Configuration\ConfigurationManagerInterface:
     alias: WapplerSystems\MapMagic\Mvc\Configuration\ConfigurationManager
