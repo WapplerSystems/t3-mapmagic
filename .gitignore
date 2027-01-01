@@ -1,0 +1,11 @@
+.idea
+.vscode
+.Build/*
+composer.lock
+vendor
+node_modules
+/.cache/
+/var/
+/public/
+.php-cs-fixer.cache
+.phpunit.result.cache

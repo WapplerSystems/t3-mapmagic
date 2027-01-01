@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.62.0@d8dcdb7920717d7187872ded83f5a4bafadbcd9c">
+  <file src="Classes/Controller/Backend/MapModuleController.php">
+    <TaintedRedirect>
+      <code><![CDATA[$listUrl]]></code>
+    </TaintedRedirect>
+  </file>
+</files>
